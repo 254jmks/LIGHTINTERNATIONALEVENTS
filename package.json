@@ -1,0 +1,15 @@
+{
+  "name": "mpesa-events",
+  "version": "1.0.0",
+  "description": "Event ticketing with M-Pesa integration",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "node-fetch": "^2.6.7",
+    "nodemailer": "^6.9.4",
+    "twilio": "^4.6.0"
+  }
+}

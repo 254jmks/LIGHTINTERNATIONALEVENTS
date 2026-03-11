@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Light International School – Events</title>
+<meta name="description" content="Upcoming events at Light International School, Nairobi. Purchase tickets for concerts, talks and more.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* --- existing styles (unchanged) --- */
+body{
+  font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f0f0f0; /* fallback color */
+  background-attachment: fixed;
+  margin:0;
+  position:relative;
+}
+/* navigation bar */
+nav {
+  width: 100%;
+  background: rgba(255,255,255,0.9);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+}
+nav .nav-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+  gap: 40px;
+  justify-content: center; /* center links */
+}
+
+nav a {
+  color: #0e108c;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+nav a:hover {
+  color: #e91e63;
+}
+
+/* blurred image background (save file as `body-bg.jpg` or adjust path) */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('body-bg.jpg') center/cover no-repeat;
+  filter: blur(8px);
+  z-index: -2;
+}
+/* keep original dot pattern overlay on top of blur */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="%23f5f0f0"/><circle cx="10" cy="10" r="1" fill="%230e108c" opacity="0.03"/><circle cx="40" cy="40" r="1" fill="%23e91e63" opacity="0.02"/><circle cx="70" cy="70" r="1" fill="%230e108c" opacity="0.03"/></svg>');
+  pointer-events: none;
+  z-index: -1;
+}
+header{
+  /* red and blue combo to match school logo */
+  background:
+    linear-gradient(135deg, rgba(222,33,80,0.8) 0%, rgba(19,24,80,0.8) 50%, rgba(222,33,80,0.8) 100%),
+    url('header-bg.jpg') center/cover no-repeat;
+  color:white;
+  padding:60px 40px 40px; /* make room for nav */
+  margin-top:60px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between; /* logo on left, text (or nav) on right */
+  gap:20px;
+  box-shadow: 0 8px 32px rgba(14, 16, 140, 0.4);
+  position:relative;
+  overflow:hidden;
+}
+header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* overlay a translucent gentle wave for depth */
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0,80 C300,0 900,120 1200,40 L1200,100 L0,100 Z" fill="rgba(255,255,255,0.15)"/></svg>') bottom/cover no-repeat;
+  pointer-events: none;
+}
+header > * {
+  position: relative;
+  z-index: 1;
+}
+header img{
+  height:70px;
+  width:auto;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+  transition: transform 0.3s ease;
+}
+header img:hover {
+  transform: scale(1.05);
+}
+header .header-text{
+  font-size:28px;
+  font-weight:bold;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  margin-left:auto; /* push to far right */
+  text-align:right;
+}
+.about-school{
+  background: #e0e0e0; /* light gray instead of white */
+  padding:40px;
+  border: 2px solid rgba(14,16,140,0.15);
+  margin:30px auto;
+  width:90%;
+  max-width:1000px;
+  border-radius:15px;
+  box-shadow: 0 10px 40px rgba(14, 16, 140, 0.15);
+  text-align:center;
+  border-left: 6px solid #e91e63;
+  position:relative;
+}
+.about-school::before {
+  content: '🎭';
+  position: absolute;
+  top: -20px;
+  left: 30px;
+  font-size: 40px;
+}
+.about-school h2{
+  color:#0e108c;
+  margin-bottom:15px;
+  font-size:28px;
+  letter-spacing:0.5px;
+}
+.about-school h3 {
+  color: #e91e63;
+  font-size: 20px;
+  margin-top: 25px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.about-school p{
+  color:#333;
+  line-height:1.8;
+  margin-bottom:15px;
+  font-size:15px;
+}
+.container{
+  width:90%;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:20px;
+  margin-top:30px;
+}
+.event-card{
+  background:white;
+  border-radius:15px;
+  box-shadow: 0 8px 25px rgba(14, 16, 140, 0.12);
+  overflow:hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-top: 4px solid #e91e63;
+  position:relative;
+}
+.event-card:hover{
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 0 20px 50px rgba(14, 16, 140, 0.3);
+}
+.event-card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  transition: transform 0.3s ease;
+}
+.event-card:hover img {
+  transform: scale(1.08);
+}
+.event-content{
+  padding:20px;
+}
+.event-title{
+  font-size:20px;
+  font-weight:bold;
+  color:#0e108c;
+  margin-bottom:8px;
+}
+.event-date{
+  color:#999;
+  margin:8px 0;
+  font-size:14px;
+  letter-spacing:0.3px;
+}
+.price{
+  font-size:16px;
+  color:#e91e63;
+  font-weight:bold;
+  margin:10px 0;
+}
+button{
+  background:#e91e63;
+  color:white;
+  border:none;
+  padding:10px 15px;
+  border-radius:5px;
+  cursor:pointer;
+  margin-top:10px;
+}
+button:hover{
+  background:#c2185b;
+}
+
+/* --- modal styles --- */
+.modal-overlay {
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.25s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.modal-box {
+  background:#fff;
+  padding:30px 30px;
+  border-radius:12px;
+  max-width:450px;
+  width:90%;
+  position: relative;
+  box-shadow:0 4px 20px rgba(0,0,0,0.3);
+}
+.modal-box h2 {
+  margin-top:0;
+  text-align:center;
+  color:#0e108c;
+  font-size:24px;
+}
+.modal-close {
+  position:absolute;
+  top:10px; right:10px;
+  background:transparent;
+  border:none;
+  font-size:18px;
+  cursor:pointer;
+}
+.modal-form input[type="text"],
+.modal-form input[type="email"],
+.modal-form input[type="tel"] {
+  width:100%;
+  margin-bottom:15px;
+  padding:10px 12px;
+  border:1px solid #ccc;
+  border-radius:6px;
+  font-size:14px;
+}
+.modal-form input:focus {
+  border-color: #e91e63;
+  outline: none;
+  box-shadow: 0 0 4px rgba(233,30,99,0.4);
+}
+.modal-form button {
+  width:100%;
+  background: linear-gradient(135deg, #e91e63, #c2185b);
+  color: #fff;
+  padding:12px 0;
+  font-size:16px;
+  border: none;
+  border-radius:6px;
+  margin-top:15px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.modal-form button:hover {
+  background: linear-gradient(135deg, #c2185b, #e91e63);
+}
+.ticket-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #ddd;
+  transition: background 0.2s;
+}
+.ticket-section:hover {
+  background: #f9f9ff;
+}
+.ticket-type {
+  flex: 1;
+}
+.ticket-type-name {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+.ticket-type-price {
+  color: #666;
+  font-size: 14px;
+}
+.quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.quantity-btn {
+  background: #e91e63;
+  color: white;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0;
+}
+.quantity-btn:hover {
+  background: #c2185b;
+}
+.quantity-display {
+  width: 40px;
+  text-align: center;
+  font-weight: bold;
+}
+.total-section {
+  padding: 20px 15px;
+  background: #f5f5f5;
+  border-radius: 4px;
+  margin-bottom: 15px;
+}
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.total-row-label {
+  color: #666;
+}
+.total-row-value {
+  font-weight: bold;
+}
+.total-price {
+  display: flex;
+  justify-content: space-between;
+  font-size: 18px;
+  font-weight: bold;
+  color: #0e108c;
+  border-top: 2px solid #ddd;
+  padding-top: 10px;
+}
+footer{
+  background: linear-gradient(135deg, #0e108c 0%, #2d2dcc 40%, #e91e63 100%);
+  color:white;
+  padding:10px 30px; /* minimal vertical padding */
+  margin-top:30px;
+  position:relative;
+  overflow:hidden;
+  box-shadow: 0 -12px 40px rgba(14, 16, 140, 0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100"><defs><pattern id="fp" x="0" y="0" width="120" height="120" patternUnits="userSpaceOnUse"><circle cx="60" cy="60" r="40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/><circle cx="60" cy="60" r="80" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="1000" height="100" fill="url(%23fp)"/></svg>');
+  pointer-events: none;
+}
+.footer-content {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:15px; /* tighter gap between columns */
+  text-align: center;
+}
+.footer-section {
+  text-align: center;
+}
+footer h3{
+  margin: 0 0 6px 0; /* tighter spacing */
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+footer p{
+  margin: 2px 0; /* minimal gaps */
+  line-height: 1.3;
+  font-size: 12px;
+  color: rgba(255,255,255,0.95);
+}
+footer a {
+  color: #ffffff; /* white instead of pink */
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+footer a:hover {
+  color: #e91e63; /* highlight on hover */
+  text-decoration: underline;
+}
+.footer-bottom {
+  text-align: center;
+  margin-top: 8px; /* minimal top margin */
+  padding-top: 8px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  font-size: 11px;
+  color: rgba(255,255,255,0.8);
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 768px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-content">
+    <a href="#">Home</a>
+    <a href="#about-school">About</a>
+    <a href="#events">Events</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+<header>  
+<img src="logo.png" alt="Light International School Logo">
+<div class="header-text">🎭 LIGHT INTERNATIONAL SCHOOL EVENTS 🎨</div>
+</header>
+
+<section id="about-school" class="about-school">
+  <h2>🎨 Promoting Talent Through the Arts</h2>
+  <p>At Light International School Nairobi, we believe that nurturing talent extends far beyond the classroom. Our commitment to fostering well-rounded students includes robust support for the performing arts, theatre, and creative expression. We provide platforms for students to showcase their abilities, build confidence, and explore their passions.</p>
+  
+  <h3 style="color: #e91e63; margin-top: 25px;">🎭 About "Alexander Was Here"</h3>
+  <p><strong>Alexander Was Here</strong> is an exciting school adaptation of the critically acclaimed musical <em>Hamilton</em>. This theatrical production brings together student performers in a dynamic retelling of American history through music, dance, and drama. The show features original adaptations and creative interpretations, showcasing the remarkable talent of our students.</p>
+  <p>Experience the energy, passion, and artistic excellence of Light International School's theatre programme. This production demonstrates our students' dedication to their craft and their ability to bring complex narratives to life on stage.</p>
+</section>
+
+<div class="container" id="events">
+  <div class="event-card">
+    <img src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+         alt="Alexander Was Here play">
+    <div class="event-content">
+      <div class="event-title">🎟️ Alexander Was Here</div>
+      <div class="event-date">March 28 • LIS Spectrum Auditorium</div>
+      <div class="price">💰 Adults: KES 500 | Students: KES 300</div>
+      <button type="button" class="buy-btn" data-event="Alexander Was Here">
+        Buy Ticket
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- modal markup -->
+<div id="ticketModal" class="modal-overlay">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h2 id="modalEvent">Alexander Was Here</h2>
+    <form class="modal-form" onsubmit="return handlePayment(event)">
+      <p style="font-size:13px; color:#555; margin-bottom:8px;">Tickets will be sent via SMS and email once payment is confirmed.</p>
+      <input type="text" id="buyerName" placeholder="Your name" required>
+      <input type="email" id="buyerEmail" placeholder="Your email" required>
+      <input type="tel" id="buyerPhone" placeholder="M-Pesa phone (2547XXXXXXXX)" required>
+      
+      <h3 style="margin-top: 20px; font-size: 14px;">SELECT TICKETS</h3>
+      
+      <div class="ticket-section">
+        <div class="ticket-type">
+          <div class="ticket-type-name">Adults</div>
+          <div class="ticket-type-price">KES 500</div>
+        </div>
+        <div class="quantity-control">
+          <button type="button" class="quantity-btn qty-minus" data-type="adults">−</button>
+          <div class="quantity-display" id="adultsQty">0</div>
+          <button type="button" class="quantity-btn qty-plus" data-type="adults">+</button>
+        </div>
+      </div>
+      
+      <div class="ticket-section">
+        <div class="ticket-type">
+          <div class="ticket-type-name">Students</div>
+          <div class="ticket-type-price">KES 300</div>
+        </div>
+        <div class="quantity-control">
+          <button type="button" class="quantity-btn qty-minus" data-type="students">−</button>
+          <div class="quantity-display" id="studentsQty">0</div>
+          <button type="button" class="quantity-btn" onclick="updateQuantity('students', 1)">+</button>
+        </div>
+      </div>
+      
+      <div class="total-section">
+        <div class="total-row">
+          <span class="total-row-label">Total Tickets</span>
+          <span class="total-row-value" id="totalTickets">0</span>
+        </div>
+        <div class="total-price">
+          <span>Total Amount</span>
+          <span id="totalPrice">KES 0</span>
+        </div>
+      </div>
+      
+      <button type="submit" id="payBtn">Proceed to Payment</button>
+    </form>
+  </div>
+</div>
+
+<footer id="contact">
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3>Address</h3>
+      <p>Light International School<br>
+      P.O. Box 1799-00502<br>
+      Karen, Nairobi, Kenya</p>
+    </div>
+    
+    <div class="footer-section">
+      <h3>Contact</h3>
+      <p><a href="tel:+254703200002">+254 703 200 002</a><br>
+      <a href="tel:+254717998888">+254 717 998 888</a><br>
+      <a href="mailto:info@lis.sc.ke">info@lis.sc.ke</a></p>
+    </div>
+    
+    <div class="footer-section">
+      <h3>Visit Us</h3>
+      <p><a href="https://lis.sc.ke/nairobi/">Website</a><br>
+      <a href="https://lis.sc.ke/admission-lis-nbo/">Admissions</a><br>
+      <a href="https://lis.sc.ke/nairobi-karen/contact-us-lis-nbo/">More Info</a></p>
+    </div>
+  </div>
+  
+  <div class="footer-bottom">
+    <p>&copy; 2026 Light International School Nairobi. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script>
+let ticketQuantities = { adults: 0, students: 0 };
+
+function buyTicket(eventName) {
+  document.getElementById('modalEvent').textContent = `🎟️ ${eventName}`;
+  ticketQuantities = { adults: 0, students: 0 };
+  updateDisplay();
+  document.getElementById('ticketModal').style.display = 'flex';
+}
+
+// wire up interactive buttons and scrolling once DOM ready
+window.addEventListener('DOMContentLoaded', () => {
+  // buy ticket links
+  document.querySelectorAll('.buy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      buyTicket(btn.dataset.event);
+    });
+  });
+
+  // quantity controls
+  document.querySelectorAll('.qty-plus').forEach(btn => {
+    btn.addEventListener('click', () => updateQuantity(btn.dataset.type, 1));
+  });
+  document.querySelectorAll('.qty-minus').forEach(btn => {
+    btn.addEventListener('click', () => updateQuantity(btn.dataset.type, -1));
+  });
+
+  // smooth scrolling for nav
+  document.querySelectorAll('nav a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+});
+
+function closeModal() {
+  document.getElementById('ticketModal').style.display = 'none';
+}
+
+function updateQuantity(type, change) {
+  ticketQuantities[type] = Math.max(0, ticketQuantities[type] + change);
+  updateDisplay();
+}
+
+function updateDisplay() {
+  document.getElementById('adultsQty').textContent = ticketQuantities.adults;
+  document.getElementById('studentsQty').textContent = ticketQuantities.students;
+  calculateTotal();
+}
+
+function calculateTotal() {
+  const adultsTotal = ticketQuantities.adults * 500;
+  const studentsTotal = ticketQuantities.students * 300;
+  const total = adultsTotal + studentsTotal;
+  const totalTickets = ticketQuantities.adults + ticketQuantities.students;
+  
+  document.getElementById('totalTickets').textContent = totalTickets;
+  document.getElementById('totalPrice').textContent = `KES ${total}`;
+  document.getElementById('payBtn').textContent = total > 0 ? `Pay KES ${total}` : 'Proceed to Payment';
+}
+
+async function handlePayment(e) {
+  e.preventDefault();
+  
+  const totalTickets = ticketQuantities.adults + ticketQuantities.students;
+  if (totalTickets === 0) {
+    alert('Please select at least one ticket.');
+    return false;
+  }
+  
+  const name  = document.getElementById('buyerName').value;
+  const email = document.getElementById('buyerEmail').value;
+  const phone = document.getElementById('buyerPhone').value;
+  const event = document.getElementById('modalEvent').textContent;
+  const adultsTotal = ticketQuantities.adults * 500;
+  const studentsTotal = ticketQuantities.students * 300;
+  const amount = adultsTotal + studentsTotal;
+
+  try {
+    const resp = await fetch('/pay', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ 
+        phone, 
+        amount, 
+        event, 
+        name, 
+        email,
+        adults: ticketQuantities.adults,
+        students: ticketQuantities.students
+      })
+    });
+    const result = await resp.json();
+    if (result.ResponseCode === '0') {
+        alert('STK Push sent. Check your phone. A ticket confirmation will be sent to your email and via SMS shortly.');
+      } else {
+        alert('Payment failed: ' + (result.errorMessage || JSON.stringify(result)));
+      }
+  } catch (err) {
+    alert('Error: ' + err.message);
+  }
+  closeModal();
+  return false;
+}
+</script>
+</body>
+</html>
